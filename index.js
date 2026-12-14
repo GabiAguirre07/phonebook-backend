@@ -24,8 +24,21 @@ let personas = [
   },
 ];
 
+const mensajeCantidadPersonas = (cantidad) =>
+  `<p>La agenda telefónica tiene información de ${cantidad} personas</p>`;
+
+const mensajeFechaSolicitud = (fecha) => `<p>${fecha}</p>`;
+
 app.get("/api/persons", (request, response) => {
   response.json(personas);
+});
+
+app.get("/info", (request, response) => {
+  const cantidadPersonas = personas.length;
+  const fechaSolicitud = new Date();
+  response.send(
+    `<div>${mensajeCantidadPersonas(cantidadPersonas)} ${mensajeFechaSolicitud(fechaSolicitud)}</div>`,
+  );
 });
 
 const PUERTO = 3001;
