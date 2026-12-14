@@ -29,6 +29,15 @@ const mensajeCantidadPersonas = (cantidad) =>
 
 const mensajeFechaSolicitud = (fecha) => `<p>${fecha}</p>`;
 
+const obtenerIdValido = (texto) => {
+  const idNumerico = Number(texto);
+  if (!Number.isInteger(idNumerico)) return null;
+  return idNumerico;
+};
+
+const responderNoEncontrado = (response) => response.status(404).end();
+const responderSolicitudInvalida = (response) => response.status(400).end();
+
 app.get("/api/persons", (request, response) => {
   response.json(personas);
 });
@@ -42,13 +51,25 @@ app.get("/info", (request, response) => {
 });
 
 app.get("/api/persons/:id", (request, response) => {
-  const id = Number(request.params.id);
-  if (!Number.isInteger(id)) return response.status(400).end();
+  const id = obtenerIdValido(request.params.id);
+  if (id === null) return responderSolicitudInvalida(response);
 
   const persona = personas.find((p) => p.id === id);
-  if (!persona) return response.status(404).end();
+  if (!persona) return responderNoEncontrado(response);
 
   response.json(persona);
+});
+
+app.delete("/api/persons/:id", (request, response) => {
+  const id = obtenerIdValido(request.params.id);
+  if (id === null) return responderSolicitudInvalida(response);
+
+  const existePersona = personas.some((p) => p.id === id);
+  if (!existePersona) return responderNoEncontrado(response);
+
+  personas = personas.filter((p) => p.id !== id);
+
+  response.status(204).end();
 });
 
 const PUERTO = 3001;

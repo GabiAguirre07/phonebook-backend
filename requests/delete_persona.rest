@@ -1,0 +1,10 @@
+# Eliminar persona existente
+DELETE http://localhost:3001/api/persons/2
+
+###
+# Eliminar persona con Id inválido
+DELETE http://localhost:3001/api/persons/2.5
+
+###
+# Eliminar persona con Id inexistente
+DELETE http://localhost:3001/api/persons/99
