@@ -41,6 +41,16 @@ app.get("/info", (request, response) => {
   );
 });
 
+app.get("/api/persons/:id", (request, response) => {
+  const id = Number(request.params.id);
+  if (!Number.isInteger(id)) return response.status(400).end();
+
+  const persona = personas.find((p) => p.id === id);
+  if (!persona) return response.status(404).end();
+
+  response.json(persona);
+});
+
 const PUERTO = 3001;
 app.listen(PUERTO, () => {
   console.log(`Servidor corriendo en el puerto ${PUERTO}`);

@@ -1,0 +1,14 @@
+# Persona existente
+GET http://localhost:3001/api/persons/2
+
+###
+# Id inexistente
+GET http://localhost:3001/api/persons/99
+
+###
+# Id no numérico
+GET http://localhost:3001/api/persons/abc
+
+###
+# Id decimal
+GET http://localhost:3001/api/persons/2.5
