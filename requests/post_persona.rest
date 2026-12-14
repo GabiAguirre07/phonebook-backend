@@ -1,0 +1,8 @@
+# Crear persona válida
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "nombre": "Gabriel Aguirre",
+  "numero": "+54-343-511-6234"
+}

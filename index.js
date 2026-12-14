@@ -1,6 +1,10 @@
 const express = require("express");
 const app = express();
 
+app.use(express.json());
+
+const RANGO_MAXIMO_ID_ALEATORIO = 1000000;
+
 let personas = [
   {
     id: 1,
@@ -28,6 +32,14 @@ const mensajeCantidadPersonas = (cantidad) =>
   `<p>La agenda telefónica tiene información de ${cantidad} personas</p>`;
 
 const mensajeFechaSolicitud = (fecha) => `<p>${fecha}</p>`;
+
+const generarIdUnico = () => {
+  const id = Math.floor(Math.random() * RANGO_MAXIMO_ID_ALEATORIO);
+
+  if (personas.some((p) => p.id === id)) return generarIdUnico();
+
+  return id;
+};
 
 const obtenerIdValido = (texto) => {
   const idNumerico = Number(texto);
@@ -70,6 +82,20 @@ app.delete("/api/persons/:id", (request, response) => {
   personas = personas.filter((p) => p.id !== id);
 
   response.status(204).end();
+});
+
+app.post("/api/persons", (request, response) => {
+  const datosPersona = request.body;
+  if (!datosPersona) return responderSolicitudInvalida(response);
+
+  const nuevaPersona = {
+    id: generarIdUnico(),
+    nombre: datosPersona.nombre,
+    numero: datosPersona.numero,
+  };
+  personas = personas.concat(nuevaPersona);
+
+  response.status(201).json(nuevaPersona);
 });
 
 const PUERTO = 3001;
