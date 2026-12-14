@@ -1,0 +1,8 @@
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+    "id": "VS Code rest client is a pretty handy tool",
+    "name": "",
+    "number": ""
+}
