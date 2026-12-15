@@ -1,9 +1,29 @@
+const {
+  MENSAJE_ERROR_SIN_JSON,
+  MENSAJE_ERROR_ID_INVALIDO,
+  MENSAJE_ERROR_SIN_NOMBRE,
+  MENSAJE_ERROR_SIN_NUMERO,
+  MENSAJE_SIN_REGISTROS,
+  OPERACION_CREAR,
+  OPERACION_ELIMINAR,
+  OPERACION_OBTENER,
+  mensajeCantidadPersonas,
+  mensajeErrorCompleto,
+  mensajeErrorNombreRepetido,
+  mensajeErrorPersonaNoEncontrada,
+  mensajeRespuestaConFecha,
+} = require("./utilidades/mensajes");
+
+const {
+  esNombreRepetido,
+  obtenerIdValido,
+  generarIdUnico,
+} = require("./utilidades/personas");
+
 const express = require("express");
 const app = express();
 
 app.use(express.json());
-
-const RANGO_MAXIMO_ID_ALEATORIO = 1000000;
 
 let personas = [
   {
@@ -28,27 +48,10 @@ let personas = [
   },
 ];
 
-const mensajeCantidadPersonas = (cantidad) =>
-  `<p>La agenda telefónica tiene información de ${cantidad} personas</p>`;
-
-const mensajeFechaSolicitud = (fecha) => `<p>${fecha}</p>`;
-
-const generarIdUnico = () => {
-  const id = Math.floor(Math.random() * RANGO_MAXIMO_ID_ALEATORIO);
-
-  if (personas.some((p) => p.id === id)) return generarIdUnico();
-
-  return id;
-};
-
-const obtenerIdValido = (texto) => {
-  const idNumerico = Number(texto);
-  if (!Number.isInteger(idNumerico)) return null;
-  return idNumerico;
-};
-
-const responderNoEncontrado = (response) => response.status(404).end();
-const responderSolicitudInvalida = (response) => response.status(400).end();
+const responderNoEncontrado = (response, mensaje) =>
+  response.status(404).json({ error: mensaje });
+const responderSolicitudInvalida = (response, mensaje) =>
+  response.status(400).json({ error: mensaje });
 
 app.get("/api/persons", (request, response) => {
   response.json(personas);
@@ -57,27 +60,58 @@ app.get("/api/persons", (request, response) => {
 app.get("/info", (request, response) => {
   const cantidadPersonas = personas.length;
   const fechaSolicitud = new Date();
+
+  if (cantidadPersonas === 0)
+    return response.send(
+      mensajeRespuestaConFecha(MENSAJE_SIN_REGISTROS, fechaSolicitud),
+    );
+
   response.send(
-    `<div>${mensajeCantidadPersonas(cantidadPersonas)} ${mensajeFechaSolicitud(fechaSolicitud)}</div>`,
+    mensajeRespuestaConFecha(
+      mensajeCantidadPersonas(cantidadPersonas),
+      fechaSolicitud,
+    ),
   );
 });
 
 app.get("/api/persons/:id", (request, response) => {
   const id = obtenerIdValido(request.params.id);
-  if (id === null) return responderSolicitudInvalida(response);
+  if (id === null)
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_OBTENER, MENSAJE_ERROR_ID_INVALIDO),
+    );
 
   const persona = personas.find((p) => p.id === id);
-  if (!persona) return responderNoEncontrado(response);
+  if (!persona)
+    return responderNoEncontrado(
+      response,
+      mensajeErrorCompleto(
+        OPERACION_OBTENER,
+        mensajeErrorPersonaNoEncontrada(id),
+      ),
+    );
 
   response.json(persona);
 });
 
 app.delete("/api/persons/:id", (request, response) => {
   const id = obtenerIdValido(request.params.id);
-  if (id === null) return responderSolicitudInvalida(response);
+  if (id === null)
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_ELIMINAR, MENSAJE_ERROR_ID_INVALIDO),
+    );
 
   const existePersona = personas.some((p) => p.id === id);
-  if (!existePersona) return responderNoEncontrado(response);
+  if (!existePersona)
+    return responderNoEncontrado(
+      response,
+      mensajeErrorCompleto(
+        OPERACION_ELIMINAR,
+        mensajeErrorPersonaNoEncontrada(id),
+      ),
+    );
 
   personas = personas.filter((p) => p.id !== id);
 
@@ -86,12 +120,36 @@ app.delete("/api/persons/:id", (request, response) => {
 
 app.post("/api/persons", (request, response) => {
   const datosPersona = request.body;
-  if (!datosPersona) return responderSolicitudInvalida(response);
+  if (!datosPersona)
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_CREAR, MENSAJE_ERROR_SIN_JSON),
+    );
+
+  const { nombre, numero } = datosPersona;
+
+  if (!nombre)
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_CREAR, MENSAJE_ERROR_SIN_NOMBRE),
+    );
+
+  if (!numero)
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_CREAR, MENSAJE_ERROR_SIN_NUMERO),
+    );
+
+  if (esNombreRepetido(personas, nombre))
+    return responderSolicitudInvalida(
+      response,
+      mensajeErrorCompleto(OPERACION_CREAR, mensajeErrorNombreRepetido(nombre)),
+    );
 
   const nuevaPersona = {
-    id: generarIdUnico(),
-    nombre: datosPersona.nombre,
-    numero: datosPersona.numero,
+    id: generarIdUnico(personas),
+    nombre,
+    numero,
   };
   personas = personas.concat(nuevaPersona);
 

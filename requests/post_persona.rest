@@ -6,3 +6,49 @@ Content-Type: application/json
   "nombre": "Gabriel Aguirre",
   "numero": "+54-343-511-6234"
 }
+
+###
+# Verificar que se creo correctamente
+GET http://localhost:3001/api/persons
+
+###
+# Crear persona sin cuerpo JSON
+POST http://localhost:3001/api/persons
+
+###
+# Crear persona sin nombre
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "numero": "+54-343-511-6234"
+}
+
+###
+# Crear persona con nombre vacío
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "numero": "+54-343-511-6234"
+}
+
+###
+# Crear persona sin numero
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "nombre": "Gabriel Aguirre"
+}
+
+###
+# Crear persona con nombre repetido
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "nombre": "Arto Hellas",
+  "numero": "+54-343-511-6234"
+}
