@@ -3,7 +3,7 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-  "nombre": "Gabriel Aguirre",
+  "nombre": "Gabrie Aguirre",
   "numero": "+54-343-511-6234"
 }
 
