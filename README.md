@@ -4,7 +4,7 @@ Backend de la agenda telefónica del curso [Full Stack Open](https://fullstackop
 
 ## Aplicación desplegada
 
-https://phonebook-backend-gabriel.onrender.com/api/persons
+https://phonebook-backend-gabriel.onrender.com
 
 > Está en el plan gratis de Render: si no recibe pedidos durante 15 minutos se apaga, y el primer acceso puede tardar cerca de un minuto. Los datos están en memoria, así que se reinician cada vez que el servicio se reinicia.
 

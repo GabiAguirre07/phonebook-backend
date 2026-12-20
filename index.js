@@ -29,12 +29,13 @@ const app = express();
 app.use(cors());
 
 morgan.token("datos-solicitud", (request) => JSON.stringify(request.body));
-
 app.use(
   morgan(
     ":method :url :status :res[content-length] - :response-time ms :datos-solicitud",
   ),
 );
+
+app.use(express.static("dist"));
 
 app.use(express.json());
 
