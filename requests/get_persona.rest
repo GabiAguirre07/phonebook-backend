@@ -1,14 +1,17 @@
+@urlBase = https://phonebook-backend-gabriel.onrender.com
+# @urlBase = http://localhost:3001
+
 # Persona existente
-GET http://localhost:3001/api/persons/2
+GET {{urlBase}}/api/persons/2
 
 ###
 # Id inexistente
-GET http://localhost:3001/api/persons/99
+GET {{urlBase}}/api/persons/99
 
 ###
 # Id no numérico
-GET http://localhost:3001/api/persons/abc
+GET {{urlBase}}/api/persons/abc
 
 ###
 # Id decimal
-GET http://localhost:3001/api/persons/2.5
+GET {{urlBase}}/api/persons/2.5

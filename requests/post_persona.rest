@@ -1,5 +1,8 @@
+@urlBase = https://phonebook-backend-gabriel.onrender.com
+# @urlBase = http://localhost:3001
+
 # Crear persona válida
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 Content-Type: application/json
 
 {
@@ -9,15 +12,15 @@ Content-Type: application/json
 
 ###
 # Verificar que se creo correctamente
-GET http://localhost:3001/api/persons
+GET {{urlBase}}/api/persons
 
 ###
 # Crear persona sin cuerpo JSON
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 
 ###
 # Crear persona sin nombre
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 Content-Type: application/json
 
 {
@@ -26,7 +29,7 @@ Content-Type: application/json
 
 ###
 # Crear persona con nombre vacío
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 Content-Type: application/json
 
 {
@@ -36,7 +39,7 @@ Content-Type: application/json
 
 ###
 # Crear persona sin numero
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 Content-Type: application/json
 
 {
@@ -45,7 +48,7 @@ Content-Type: application/json
 
 ###
 # Crear persona con nombre repetido
-POST http://localhost:3001/api/persons
+POST {{urlBase}}/api/persons
 Content-Type: application/json
 
 {

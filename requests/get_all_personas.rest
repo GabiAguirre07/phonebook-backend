@@ -1,1 +1,4 @@
-GET http://localhost:3001/api/persons
+@urlBase = https://phonebook-backend-gabriel.onrender.com
+# @urlBase = http://localhost:3001
+
+GET {{urlBase}}/api/persons
