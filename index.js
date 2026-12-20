@@ -20,9 +20,13 @@ const {
   generarIdUnico,
 } = require("./utilidades/personas");
 
-const express = require("express");
+const cors = require("cors");
 const morgan = require("morgan");
+const express = require("express");
+
 const app = express();
+
+app.use(cors());
 
 morgan.token("datos-solicitud", (request) => JSON.stringify(request.body));
 
@@ -31,6 +35,7 @@ app.use(
     ":method :url :status :res[content-length] - :response-time ms :datos-solicitud",
   ),
 );
+
 app.use(express.json());
 
 let personas = [
@@ -164,7 +169,7 @@ app.post("/api/persons", (request, response) => {
   response.status(201).json(nuevaPersona);
 });
 
-const PUERTO = 3001;
+const PUERTO = process.env.PORT || 3001;
 app.listen(PUERTO, () => {
   console.log(`Servidor corriendo en el puerto ${PUERTO}`);
 });
