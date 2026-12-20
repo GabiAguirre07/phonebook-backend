@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "build:ui": "@powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\" && cd ../fullstackopen/part2/phonebook && npm run build && @powershell -NoProfile -Command \"Copy-Item dist -Recurse ../../../phonebook-backend\"",
+    "deploy:full": "npm run build:ui && git add . && git commit -m \"Build del frontend\" && git push"
   },
   "keywords": [],
   "author": "",
