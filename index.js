@@ -171,6 +171,7 @@ app.post("/api/persons", (request, response) => {
 });
 
 const PUERTO = process.env.PORT || 3001;
-app.listen(PUERTO, () => {
+app.listen(PUERTO, (error) => {
+  if (error) return console.error(error);
   console.log(`Servidor corriendo en el puerto ${PUERTO}`);
 });
